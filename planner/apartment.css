@@ -1,0 +1,80 @@
+/* Apartment planner: builds on planner.css */
+.apt{grid-template-columns:1fr var(--panel)}
+.apt .panel{border-inline-end:0;border-inline-start:1px solid var(--line);overflow:auto}
+.primary-chip{background:var(--ink);color:#fff;border-color:var(--ink)}
+.primary-chip:hover{border-color:var(--ink);opacity:.9}
+
+.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none}
+.empty[hidden]{display:none}
+.empty h2{font-weight:500;font-size:26px;margin:0 0 8px}
+.empty p{margin:0 auto;max-width:440px;color:var(--ink-2);line-height:1.6}
+.status{position:absolute;inset-block-start:72px;inset-inline-start:16px;background:var(--ink);color:#fff;border-radius:var(--r-s);padding:8px 12px;margin:0;font-size:14px;max-width:min(520px,calc(100% - 32px))}
+.status[hidden]{display:none}
+.status.warn{background:#7A4B10}
+
+.check{border-top:1px solid var(--line);padding:14px 20px}
+.check[hidden]{display:none}
+.check h3,.catalog h3{font-size:16px;margin:0 0 8px}
+#preview{width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-s);background:#fff;display:block}
+.legend{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2);margin:8px 0 0;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-start:6px}
+.lg-wall{background:#B33A3A}.lg-door{background:#E9A23B}.lg-win{background:#2BA7D8}
+.note{font-size:13px;color:var(--ink-2);line-height:1.5;margin:8px 0 0}
+
+.apt .detail{flex:none;overflow:visible}
+.detail .row{display:flex;gap:8px;margin-bottom:10px}
+.detail .approx{font-size:13px;color:#7A4B10;margin:-4px 0 10px}
+
+.catalog{border-top:1px solid var(--line);padding:14px 20px 20px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.filters select,.filters input{width:100%;min-height:40px;border:1px solid var(--line);border-radius:var(--r-s);padding:6px 8px;background:#fff;font:inherit}
+
+@media (max-width: 820px){
+  .apt{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .apt .panel{max-height:50dvh;border-inline-start:0;border-top:1px solid var(--line)}
+  .apt .bar .dims label:first-child{display:none}
+  .empty h2{font-size:21px}
+  .apt .detail .photo{aspect-ratio:auto;height:120px;width:auto;max-width:100%}
+}
+.linkbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.apt [hidden]{display:none!important}
+.apt .sub{font-size:16px;font-weight:600;margin:0 0 8px}
+.style{position:absolute;inset-block-start:72px;inset-inline-end:16px;z-index:5;width:min(360px,calc(100% - 32px));max-height:calc(100% - 140px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-m,12px);box-shadow:0 12px 32px rgba(0,0,0,.18);padding:14px 16px 4px}
+.pophead{display:flex;justify-content:space-between;align-items:center}
+.pophead .x{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--ink-2);padding:2px 6px;min-width:40px;min-height:40px}
+.chip[aria-expanded="true"]{border-color:var(--ink)}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative;text-align:start}
+.zoom span{position:absolute;inset-block-end:6px;inset-inline-start:6px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:6px;font-size:12px;padding:2px 6px;color:var(--ink-2)}
+.planbig{border:0;border-radius:12px;padding:12px;max-width:96vw;max-height:94vh;overflow:auto;background:#fff}
+.planbig::backdrop{background:rgba(20,18,15,.6)}
+.planbig canvas{display:block;max-width:calc(96vw - 24px);max-height:calc(94vh - 80px);width:auto;height:auto}
+.bighead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.bighead .legend{margin:0}
+.placing #view canvas{cursor:crosshair!important}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.swatches button{display:flex;flex-direction:column;gap:4px;align-items:stretch;padding:0;border:0;background:none;cursor:pointer;font-size:12px;color:var(--ink-2);text-align:center;line-height:1.25}
+.swatches .chipc{display:block;aspect-ratio:1;border-radius:var(--r-s);border:1px solid var(--line);background-size:cover}
+.swatches button[aria-pressed="true"] .chipc{outline:2px solid var(--blue);outline-offset:2px}
+.swatches button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.report{margin-top:10px;font-size:13px}
+.report summary{cursor:pointer;color:var(--ink-2)}
+.report pre{white-space:pre-wrap;font:12px/1.55 "IBM Plex Sans Hebrew",system-ui,sans-serif;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-s);padding:10px;margin:8px 0;max-height:320px;overflow:auto}
+.bighead .btn{width:auto;flex:none;padding-inline:18px}
+.floors{display:inline-flex;gap:6px;flex-wrap:wrap}
+.floors .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pages{border:0;border-radius:12px;padding:16px;width:min(900px,96vw);max-height:92vh;overflow:auto;background:#fff}
+.pages::backdrop{background:rgba(20,18,15,.6)}
+.pages .note{margin:0 0 12px}
+.pagegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.pg{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:var(--r-s);padding:8px;cursor:pointer;position:relative;font-size:13px}
+.pg:has(input:checked){border-color:var(--blue);outline:2px solid var(--blue)}
+.pg input{position:absolute;inset-block-start:12px;inset-inline-start:12px;width:20px;height:20px;accent-color:var(--blue)}
+.pg canvas{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px}
+.pg em{font-style:normal;color:var(--ink-2);font-size:12px}
+.pg em.yes{color:#2C6E3F;font-weight:600}
+.pages .primary{width:100%}
+.split{width:auto;max-width:96vw}
+.split canvas{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px;cursor:crosshair;touch-action:none;margin-bottom:12px}
+.split .row2{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+#splitBtn{width:100%;margin-top:10px}
+.split canvas{margin-inline:auto}

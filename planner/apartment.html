@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הדירה שלך בתלת-ממד · PB DIRECT</title>
+<meta name="description" content="מעלים תוכנית דירה, והדירה נבנית בתלת-ממד. אחר כך מוסיפים רהיטים מהקטלוג של PB DIRECT במידות האמיתיות.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo-mark.png">
+<link rel="stylesheet" href="planner.css">
+<link rel="stylesheet" href="apartment.css">
+</head>
+<body>
+<div class="app apt">
+  <main class="stage">
+    <div id="view" aria-label="הדירה בתלת-ממד"></div>
+    <div class="bar">
+      <label class="chip primary-chip" for="planFile">העלאת תוכנית דירה
+        <input id="planFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" hidden>
+      </label>
+      <button class="chip" id="demoPlan" type="button">תוכנית לדוגמה</button>
+      <span class="floors" id="floorTabs" role="group" aria-label="קומות" hidden></span>
+      <span class="dims" id="scaleBox" hidden>
+        <label for="aptW">רוחב הדירה</label><input id="aptW" type="number" min="3" max="60" step="0.1" inputmode="decimal">
+        <label>מ'</label>
+      </span>
+      <button class="chip" id="wallsToggle" type="button" aria-pressed="false" hidden>קירות מלאים</button>
+      <button class="chip" id="styleToggle" type="button" aria-expanded="false" aria-controls="style" hidden>ריצוף וצבע קירות</button>
+      <button class="chip" id="viewToggle" type="button" aria-pressed="false">מבט מלמעלה</button>
+    </div>
+    <div class="empty" id="empty">
+      <h2>מעלים תוכנית, והדירה נבנית לבד</h2>
+      <p>קובץ PDF מהאדריכל, או צילום או סריקה של התוכנית (JPG או PNG). ב-PDF עם כמה עמודים בוחרים אילו מהם הם קומות. אחרי הבנייה אפשר לתקן את המידה ולהוסיף רהיטים מהקטלוג.</p>
+    </div>
+    <section class="style" id="style" hidden aria-label="ריצוף וצבע קירות">
+      <div class="pophead"><h2 class="sub">ריצוף</h2><button class="x" id="styleClose" type="button" aria-label="סגירה">×</button></div>
+      <div class="swatches" id="floors" role="group" aria-label="סוג ריצוף"></div>
+      <h2 class="sub">צבע קירות</h2>
+      <div class="swatches" id="paints" role="group" aria-label="צבע קירות"></div>
+    </section>
+    <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+    <p class="hint" id="hint">גוררים כדי לסובב · גלגלת לזום · לחיצה על רהיט כדי לבחור ולגרור</p>
+  </main>
+
+  <aside class="panel" aria-label="קטלוג ופרטים">
+    <header>
+      <img class="logo" src="../img/logo.png" alt="PB DIRECT">
+      <h1>הדירה שלך</h1>
+      <p>בוחרים רהיט מהקטלוג, והוא נכנס לדירה במידות האמיתיות. גוררים אותו למקום.</p>
+    </header>
+    <section class="check" id="check" hidden>
+      <h2 class="sub">מה זוהה בתוכנית</h2>
+      <button class="zoom" id="zoomPlan" type="button" aria-label="הגדלת התוכנית"><canvas id="preview" width="320" height="200"></canvas><span>לחיצה להגדלה</span></button>
+      <p class="legend"><i class="lg-wall"></i>קירות <i class="lg-door"></i>פתחים <i class="lg-win"></i>חלונות</p>
+      <p class="note" id="checkNote"></p>
+      <button class="btn" id="splitBtn" type="button" hidden>יש בעמוד כמה קומות? חלוקה לקומות</button>
+      <details class="report">
+        <summary>פרטי הזיהוי (לבדיקה)</summary>
+        <pre id="report" dir="rtl"></pre>
+        <button class="btn" type="button" id="copyReport">העתקת הפרטים</button>
+      </details>
+    </section>
+    <section class="detail" id="detail" hidden aria-live="polite"></section>
+    <section class="catalog" id="catalog">
+      <h2 class="sub">הקטלוג</h2>
+      <div class="filters">
+        <select id="cat" aria-label="קטגוריה"></select>
+        <input id="q" type="search" placeholder="חיפוש לפי דגם" aria-label="חיפוש לפי דגם">
+      </div>
+      <div class="grid" id="grid"></div>
+      <button class="btn more" id="more" type="button" hidden>עוד דגמים</button>
+    </section>
+  </aside>
+</div>
+
+<dialog class="planbig" id="planBig" aria-label="מה זוהה בתוכנית">
+  <div class="bighead"><p class="legend"><i class="lg-wall"></i>קירות <i class="lg-door"></i>פתחים <i class="lg-win"></i>חלונות</p><button class="btn" id="closeBig" type="button">סגירה</button></div>
+  <canvas id="previewBig" width="1200" height="800"></canvas>
+</dialog>
+<dialog class="pages" id="pages" aria-labelledby="pagesTitle">
+  <div class="bighead"><h2 class="sub" id="pagesTitle">אילו עמודים הם תוכניות של קומות?</h2><button class="btn" id="cancelPages" type="button">ביטול</button></div>
+  <p class="note"><span id="pagesCount"></span> סמנו את העמודים שהם תוכנית של קומה. כל עמוד יהיה קומה נפרדת, ותוכלו לעבור ביניהן. עמודים שנראים כמו תוכנית מסומנים לבד, ואפשר לשנות.</p>
+  <div class="pagegrid" id="pageGrid"></div>
+  <button class="btn primary" id="buildPages" type="button" disabled>סמנו לפחות עמוד אחד</button>
+</dialog>
+<dialog class="pages split" id="split" aria-labelledby="splitTitle">
+  <div class="bighead"><h2 class="sub" id="splitTitle">כמה קומות בעמוד אחד</h2><button class="btn" id="splitReset" type="button">איפוס</button></div>
+  <p class="note" id="splitText"></p>
+  <canvas id="sheet" width="800" height="500"></canvas>
+  <div class="row2"><button class="btn primary" id="splitOk" type="button">בנייה</button><button class="btn" id="splitWhole" type="button">כל העמוד הוא קומה אחת</button></div>
+</dialog>
+<script src="../config.js"></script>
+<script type="module" src="planner.js"></script>
+</body>
+</html>

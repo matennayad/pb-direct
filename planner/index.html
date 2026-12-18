@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תכנון סלון בתלת-ממד · PB DIRECT</title>
+<meta name="description" content="הדגמה: מסדרים סלון בתלת-ממד עם רהיטים מהקטלוג של PB DIRECT, במידות האמיתיות, ומחליפים כל פריט בלחיצה.">
+<link rel="icon" href="../img/logo-mark.png">
+<link rel="stylesheet" href="planner.css">
+</head>
+<body>
+<div class="app">
+  <aside class="panel" aria-label="פריטים בחדר">
+    <header>
+      <img class="logo" src="../img/logo.png" alt="PB DIRECT">
+      <h1>הסלון שלך</h1>
+      <p>לחצו על רהיט בחדר או ברשימה כדי להחליף אותו או לשנות מידה. אפשר לגרור רהיטים על הרצפה.</p>
+    </header>
+    <ul class="room-list" id="roomList"></ul>
+    <section class="detail" id="detail" hidden aria-live="polite"></section>
+  </aside>
+
+  <main class="stage">
+    <div id="view" aria-label="תצוגת החדר בתלת-ממד"></div>
+    <div class="bar">
+      <label class="chip" for="planFile">העלאת תוכנית
+        <input id="planFile" type="file" accept="image/*" hidden>
+      </label>
+      <span class="dims">
+        <label for="roomW">רוחב</label><input id="roomW" type="number" min="2.5" max="12" step="0.1" value="5.2" inputmode="decimal">
+        <label for="roomL">אורך</label><input id="roomL" type="number" min="2.5" max="12" step="0.1" value="4.4" inputmode="decimal">
+        <label>מ'</label>
+      </span>
+      <button class="chip" id="viewToggle" aria-pressed="false">מבט מלמעלה</button>
+    </div>
+    <p class="hint" id="hint">גוררים כדי לסובב · גלגלת לזום · לחיצה על רהיט כדי לבחור</p>
+  </main>
+</div>
+
+<script src="../config.js"></script>
+<script type="module" src="planner.js"></script>
+</body>
+</html>
