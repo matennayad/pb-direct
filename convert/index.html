@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a73e8">
+<title>ממיר וידאו</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <h1>🎬 ממיר וידאו</h1>
+  <button id="settingsBtn" class="icon" aria-label="הגדרות">⚙️</button>
+</header>
+
+<main>
+  <section id="setup" class="card" hidden>
+    <h2>הגדרה ראשונה</h2>
+    <p class="muted">הדביקו את המפתח של GitHub. הוא נשמר רק בטלפון הזה.</p>
+    <label>המפתח של GitHub
+      <input id="ghToken" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
+    </label>
+    <button id="saveSetup" class="primary">שמירה</button>
+    <p id="setupMsg" class="msg" role="status"></p>
+  </section>
+
+  <section id="pick" class="card" hidden>
+    <h2>סרטון להמרה</h2>
+    <p class="muted">באפליקציית הדרייב: ⋮ ליד הסרטון ← "העתקת הקישור", ואז הדביקו כאן.</p>
+    <div class="row">
+      <input id="link" type="url" dir="ltr" placeholder="https://drive.google.com/file/d/...">
+      <button id="pasteBtn">הדבק</button>
+    </div>
+    <label>רזולוציה
+      <select id="res">
+        <option value="480" selected>480p (מומלץ לטלפון)</option>
+        <option value="720">720p</option>
+        <option value="0">מקורית</option>
+      </select>
+    </label>
+    <button id="convertBtn" class="primary" disabled>▶️ המר ל-H.264</button>
+    <p id="convertMsg" class="msg" role="status"></p>
+  </section>
+
+  <section id="runs" class="card" hidden>
+    <div class="row between">
+      <h2>המרות אחרונות</h2>
+      <button id="refreshBtn">רענן</button>
+    </div>
+    <ul id="runList" class="runs"></ul>
+  </section>
+</main>
+</body>
+</html>
