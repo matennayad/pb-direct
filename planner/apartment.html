@@ -76,6 +76,20 @@
 
 <dialog class="planbig" id="planBig" aria-label="מה זוהה בתוכנית">
   <div class="bighead"><p class="legend"><i class="lg-wall"></i>קירות <i class="lg-door"></i>פתחים <i class="lg-win"></i>חלונות</p><button class="btn" id="closeBig" type="button">סגירה</button></div>
+  <div class="tools" id="editTools" role="group" aria-label="תיקון התוכנית">
+    <button class="chip" type="button" data-mode="del" aria-pressed="false">מחיקת קיר או פתח</button>
+    <button class="chip" type="button" data-mode="wall" aria-pressed="false">ציור קיר</button>
+    <button class="chip" type="button" data-mode="door" aria-pressed="false">פתח בקיר</button>
+    <button class="chip" type="button" data-mode="scale" aria-pressed="false">סימון מידה</button>
+    <button class="chip" type="button" id="undoEdit" disabled>ביטול פעולה</button>
+  </div>
+  <p class="note edithint" id="editHint">משהו לא נכון? בחרו כלי ותקנו על התוכנית. הדירה בתלת-ממד מתעדכנת מיד.</p>
+  <form class="scaleform" id="scaleForm" hidden>
+    <label for="scaleLen">אורך הקו שסימנתם, בס"מ</label>
+    <input id="scaleLen" type="number" min="10" max="5000" step="1" inputmode="numeric" required>
+    <button class="btn primary" type="submit">קביעת קנה מידה</button>
+    <button class="btn" type="button" id="scaleCancel">ביטול</button>
+  </form>
   <canvas id="previewBig" width="1200" height="800"></canvas>
 </dialog>
 <dialog class="pages" id="pages" aria-labelledby="pagesTitle">
